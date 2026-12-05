@@ -92,9 +92,26 @@ What comes back when the name is not an exact match:
   name that is not is listed in `unrecognised_nutrients`; the rest of the answer is returned.
 - **A cooked or prepared form** ("lentils boiled", "brown rice cooked") is refused, and the
   reply names the unprepared food that is held. The unprepared figures are not returned in
-  its place: per 100 g they are a different food.
+  its place: per 100 g they are a different food. Estimated cooked values come from
+  `lookup_cooked_food`.
 - **A food that is not held** — animal foods, foods made from plants (tofu, pasta, sugar),
   refined wheat flours — gets a reply saying which of those it is.
+
+### `lookup_cooked_food`
+
+**Estimated** per-100 g values for a **boiled** whole plant food: lentils, chickpeas,
+beans, rice, oats, potato, spinach and others, 23 foods in all. The values are not
+measured. Each one is the raw value from `lookup_food`, multiplied by the USDA retention
+factor where there is one (vitamins and potassium), and divided by the USDA cooked-weight
+yield (Agriculture Handbook No. 102, Table 1; USDA Table of Nutrient Retention Factors,
+Release 6). The reply names the yield row used. A food with no matching USDA yield, a
+canned food or another way of cooking is refused with the reason, never guessed.
+
+| Argument | Type | |
+|---|---|---|
+| `food` | string | **required**: slug or name, e.g. `lentils`, `brown rice cooked` |
+| `method` | string | optional: only `boiled` (also read as `cooked` or `simmered`), the default |
+| `nutrients` | string[] | optional: limit to specific nutrients |
 
 ### `search_foods`
 
@@ -129,14 +146,15 @@ true, and when the category asked for is mostly such foods (`spice`, `tea`, `sea
 
 ### `herb_monograph`
 
-An Ayurvedic herb monograph. Traditional use and modern research are kept **strictly
+A herb monograph from **Ayurveda** or **European herbal tradition** (European herbs
+follow the EU herbal monographs from the EMA). Never gives a dose. Traditional use and modern research are kept **strictly
 separate** — `traditional` records what the tradition claims, `modern` records what
 research shows with an evidence tier. **Every response carries a mandatory `safety`
 block** (cautions, pregnancy guidance, drug interactions).
 
 | Argument | Type | |
 |---|---|---|
-| `herb` | string | **required** — English, Sanskrit, Hindi or botanical name |
+| `herb` | string | **required** — English, Sanskrit, Hindi, a European language or botanical name |
 
 ### `check_claim`
 
