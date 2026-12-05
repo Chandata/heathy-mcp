@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "org.heathy/nutrition",
-  "description": "Nutrition for more than 1,100 plant foods from 30 national tables, plus GB/EU & US claim checking",
-  "version": "0.7.0",
+  "description": "Free plant-food nutrition lookup: 1,100+ foods from 30 national tables, with every source's value",
+  "version": "0.8.0",
   "repository": {
     "url": "https://github.com/Chandata/heathy-mcp",
     "source": "github"
