@@ -4,6 +4,7 @@
 # No credentials are needed; the endpoint is public and read-only.
 FROM node:22-alpine
 
-RUN npm install -g mcp-remote@0.14.2
+# Pinned to an exact version on purpose: bump it by hand after checking the release.
+RUN npm install -g mcp-remote@0.18.3
 
 ENTRYPOINT ["mcp-remote", "https://mcp.heathy.org/mcp", "--transport", "http-only"]
