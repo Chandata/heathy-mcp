@@ -2,8 +2,8 @@
 
 [![heathy-mcp MCP server — quality and maintenance score on Glama](https://glama.ai/mcp/servers/Chandata/heathy-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Chandata/heathy-mcp)
 
-Nutrition for **more than 1,100 whole plant foods and their flours** and **39 Ayurvedic
-herbs**, drawn from **30 food-composition tables covering 26 countries** plus West Africa,
+Nutrition for **more than 1,200 plant foods** (whole foods, their flours, common plant oils
+and cocoa powder) and **39 Ayurvedic herbs**, drawn from **30 food-composition tables covering 26 countries** plus West Africa,
 the Pacific and FAO's global biodiversity table — including **IFCT 2017 (India)**.
 `lookup_food` is free to anyone; searches, rankings, herbs, recipes and nutrition-claim
 checks are part of the [Heathy app](https://app.heathy.org).
@@ -73,7 +73,8 @@ No API key, no signup, for `lookup_food`. A service card describing the server i
 
 ### `lookup_food`
 
-Full per-100 g nutrient profile for a whole plant food or flour, with provenance.
+Full per-100 g nutrient profile for a whole plant food, flour, common plant oil or cocoa
+powder, with provenance.
 
 | Argument | Type | |
 |---|---|---|
@@ -94,8 +95,9 @@ What comes back when the name is not an exact match:
   reply names the unprepared food that is held. The unprepared figures are not returned in
   its place: per 100 g they are a different food. Estimated cooked values are part of
   the Heathy app (`lookup_cooked_food`).
-- **A food that is not held** — animal foods, foods made from plants (tofu, pasta, sugar),
-  refined wheat flours — gets a reply saying which of those it is.
+- **A food that is not held** — animal foods, other foods made from plants (tofu, pasta,
+  sugar), refined wheat flours — gets a reply saying which of those it is.
+- **"oil" on its own** gets a reply saying several plant oils are held, each under its own name.
 
 ### In the Heathy app
 
@@ -107,9 +109,9 @@ so. No subscriber handles a key.
 | Tool | What it answers in the app |
 |---|---|
 | `search_foods` | A name to a food or herb, including Hindi, Sanskrit and botanical aliases |
-| `nutrient_ranking` | "Highest in iron / vitamin C / calcium", with thinly sourced values kept out on request |
+| `nutrient_ranking` | "Highest in iron / vitamin C / calcium", with thinly sourced values kept out on request. Plant oils and cocoa powder are not ranked |
 | `herb_monograph` | Ayurveda and European herbal tradition: traditional use and research kept apart, with a safety section every time |
-| `check_claim` | Which GB/EU and US nutrition claims the published data supports for a raw whole food |
+| `check_claim` | Which GB/EU and US nutrition claims the published data supports for a raw whole food, unfortified flour, plant oil or cocoa powder |
 | `search_recipes`, `get_recipe` | Nearly 200 original raw vegan recipes, nutrition computed from the same data |
 | `health_topic` | The nutrients behind a goal or condition, and what the evidence does and does not support |
 | `lookup_cooked_food` | Estimated per-100 g values for 23 boiled foods, from USDA retention factors and cooking yields |
